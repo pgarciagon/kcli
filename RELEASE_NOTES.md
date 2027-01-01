@@ -1,3 +1,47 @@
+# kcli 1.7.3
+
+This patch updates the test runner and the files distributed with kcli.
+The CLI reports the new version and changes. Transaction behavior, dependency
+definitions and the multisig treasury contract template (1.0.0) are unchanged.
+
+## Included Changes
+
+- [PR #3](https://github.com/pgarciagon/kcli/pull/3) makes CLI tests use the
+  current build on POSIX systems, even when a different kcli is installed.
+  Cancelling a run stops the test process group and removes the temporary
+  launcher. To run one file, use `npm test -- tests/run-tests.test.js`.
+- [PR #4](https://github.com/pgarciagon/kcli/pull/4) adds a manual multisig
+  audit workflow to the [tagged source](https://github.com/pgarciagon/kcli/blob/v1.7.3/tests/MULTISIG_TESTNET_AUDIT.md).
+  Its six files stay out of the compiled package. The regular regression
+  suite remains included. Running the tests does not start the manual workflow.
+
+## Installation And Integrity
+
+Use Node.js 22 and npm. Download both assets from the
+[GitHub release](https://github.com/pgarciagon/kcli/releases/tag/v1.7.3).
+Verify the checksum before installing.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+npm install -g ./kcli-1.7.3.tgz
+kcli --version
+kcli --changes
+```
+
+The archive contains compiled JavaScript and ABIs. npm resolves runtime
+dependencies during installation. Use the tagged source and `npm ci` for the
+locked dependencies. This release is distributed through GitHub.
+
+## Validation And Limits
+
+See the GitHub release for the tested environments, results and SHA-256 digest.
+Validation uses isolated test data and simulated or loopback RPCs. It excludes
+Windows, live networks, real wallets and manual chain exercises.
+
+## Historical Releases
+
+The installation instructions below apply to their respective releases.
+
 # kcli 1.7.2
 
 This patch release distributes the transfer amount-handling correction from
@@ -50,11 +94,6 @@ unchanged. Local unreleased burn changes are excluded. This release does not
 establish a security audit, public-chain transaction success, independent
 custody or Mainnet treasury qualification. No real wallet/password, signing,
 chain submission or production service operation is part of validation.
-
-## Historical Releases
-
-The following notes describe earlier releases. Their installation commands
-install those versions, not 1.7.2.
 
 # kcli 1.7.1
 

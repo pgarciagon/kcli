@@ -26,6 +26,8 @@ const program = new Command();
 const CLI_VERSION = packageJson.version;
 
 const LATEST_CHANGES = [
+  'CLI tests use the current build on POSIX systems and clean up child processes on cancellation.',
+  'The six manual multisig audit files are available in the source repository and excluded from the compiled package.',
   'Transfers use fixed 8-decimal encoding for configured KOIN/VHP contracts and refuse conflicting RPC decimals.',
   'Custom-token transfers require readable integer decimals from 0 to 18; summaries show the exact base-unit amount.',
   'Fund reads support an empty RPC ABI index through a pinned read-only Mainnet interface; voting still requires RPC metadata.',

@@ -175,7 +175,7 @@ Despues de eso, ambos comandos reportaban la version actual:
 
 ```txt
 /opt/homebrew/bin/kcli --version
-/Users/pgarcgo/.nvm/versions/node/v22.12.0/bin/kcli --version
+"$HOME/.nvm/versions/node/v22.12.0/bin/kcli" --version
 kcli --version
 ```
 
