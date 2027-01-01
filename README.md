@@ -43,6 +43,16 @@ Run the dashboard, KFS, wallet/Vortex, multisig, transaction and derivation regr
 npm test
 ```
 
+On macOS, Linux, or WSL, tests that spawn `kcli` use a temporary PATH shim to run this
+checkout's freshly built `dist/`. To select one file, use
+`npm test -- tests/multisig-finality.test.js`. Cancellation signals the test process group
+before the shim is removed.
+
+With Node 22.12 or newer on native Windows, use `npm test -- --node-only <test-file>`
+for explicitly selected tests that do not require external programs. This mode does not put
+any installed CLI on PATH. Use one test file per run on native Windows for test-file isolation,
+or use WSL for the full suite.
+
 Vortex V2 restricted local/mainnet administration is included in 1.6.0. Named
 encrypted wallets and detached-signing commands are described in the
 [CLI administrator guide](VORTEX_ADMINISTRATOR_GUIDE.md); the
